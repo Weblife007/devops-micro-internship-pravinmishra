@@ -26,7 +26,7 @@ Add a screenshot of Docker Hub showing your newly created public repository:
 my-react-app
 ```
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot1.png)
 
 ---
 
@@ -40,7 +40,7 @@ Login Succeeded
 
 Ensure that your full name is visible and that no password, Personal Access Token, or device code is exposed.
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot2.png)
 
 ---
 
@@ -54,7 +54,7 @@ docker image ls <YOUR_DOCKERHUB_USERNAME>/my-react-app
 
 The output must show the `latest` tag.
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot3.png)
 
 ---
 
@@ -68,7 +68,7 @@ docker push <YOUR_DOCKERHUB_USERNAME>/my-react-app:latest
 
 The output must include a pushed status or image digest.
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot4.png)
 
 ---
 
@@ -76,7 +76,7 @@ Add your screenshot here.
 
 Add a screenshot of your Docker Hub repository showing the uploaded `latest` image tag.
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot5.png)
 
 ---
 
@@ -88,7 +88,7 @@ Add a screenshot of the terminal showing:
 - Successful `docker pull` output
 - `docker image ls` showing the pulled image
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot6.png)
 
 ---
 
@@ -106,7 +106,7 @@ The output must show the running `react-container` with:
 0.0.0.0:80->80/tcp
 ```
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot7.png)
 
 ---
 
@@ -120,13 +120,13 @@ http://<YOUR-VM-PUBLIC-IP>
 
 Ensure that the VM public IP is visible in the address bar. Add your full name as a clear caption directly below the screenshot.
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot8.png)
 
 ---
 
 # Docker Hub Repository URL
 
-**Repository URL:** `Add your Docker Hub repository URL here`
+**Repository URL:** `https://lnkd.in/ejnE4crv`
 
 ---
 
@@ -138,7 +138,17 @@ Write a short explanation covering:
 - Why a container registry is useful in DevOps workflows
 - Why production deployments should use versioned image tags instead of relying only on `latest`
 
-Write your explanation here.
+1. Why Image Tagging Is Required Before Pushing to Docker Hub
+
+Image tagging gives a Docker image a specific name and identifies the repository where it should be published. It associates the image with a Docker Hub username, repository name, and version tag, making it easy to identify, upload, download, and manage.
+
+2. Why a Container Registry Is Useful in DevOps Workflows
+
+A container registry provides a central location for storing, managing, and distributing Docker images. It allows developers and DevOps engineers to share application images across development, testing, and production environments without rebuilding the application each time. It also supports consistent deployments and collaboration between teams.
+
+3. Why Production Deployments Should Use Versioned Image Tags Instead of Relying Only on latest
+
+Using versioned image tags, such as v1.0, v1.1, or v2.0, makes it easier to identify specific application releases and maintain consistent deployments. The latest tag can point to different image versions over time, making deployments unpredictable. Versioned tags also simplify rollback, troubleshooting, and release management.
 
 ---
 
@@ -162,13 +172,13 @@ Include:
 
 Paste your LinkedIn post URL here:
 
-`Add your URL here`
+`https://lnkd.in/p/dFP_dvPR`
 
 ---
 
 #### LinkedIn Post Screenshot
 
-Add a screenshot of the published LinkedIn post here.
+![output ](screenshots/A5LinkedPost.png)
 
 ---
 
