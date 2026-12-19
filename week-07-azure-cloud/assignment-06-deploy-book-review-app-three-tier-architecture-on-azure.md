@@ -20,7 +20,7 @@ Create an architecture diagram and implementation plan identifying the presentat
 
 #### Screenshot 1 — Architecture diagram showing the public entry point, three tiers, network boundaries, and traffic flow
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot1.png)
 
 ---
 

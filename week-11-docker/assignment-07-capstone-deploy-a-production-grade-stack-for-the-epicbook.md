@@ -22,7 +22,7 @@ Review the EpicBook repository and design the intended application architecture.
 
 Add a terminal screenshot showing the EpicBook project structure after cloning the repository.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot1.png)
 
 ---
 
@@ -41,7 +41,7 @@ Add a screenshot of your architecture diagram showing:
 
 Add your full name inside the diagram or as a clear caption below it.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot2.png)
 
 ---
 
@@ -55,7 +55,7 @@ docs/02-env-and-ports.md
 
 It must document environment-variable names, internal ports, persistent-data details, and the health-check method. Do not expose real credentials or values.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot3.png)
 
 ---
 
@@ -77,7 +77,7 @@ Add a screenshot showing `backend/Dockerfile`, including:
 - Internal backend port
 - Non-root user configuration
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot4.png)
 
 ---
 
@@ -88,7 +88,7 @@ Add a screenshot showing `frontend/Dockerfile`, including:
 - Nginx runtime image
 - Static frontend files copied to the Nginx web root
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot5.png)
 
 ---
 
@@ -101,7 +101,7 @@ backend/.dockerignore
 frontend/.dockerignore
 ```
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot6.png)
 
 ---
 
@@ -115,7 +115,7 @@ Add a terminal screenshot showing successful builds of:
 
 The screenshot must also show the baseline and optimized backend image-size comparison.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot7.png)
 
 ---
 
@@ -123,7 +123,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing the optimized backend container running as a non-root user.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot8.png)
 
 ---
 
@@ -136,8 +136,13 @@ Write a short note covering:
 - One Docker layer-caching optimization used
 - The security benefit of running the backend as a non-root user
 
-Write your note here.
+The optimized EpicBook backend Docker image has a size of 289 MB. The baseline image size is yet to be measured, so the exact image-size reduction will be calculated after the comparison.
 
+The optimization uses a multi-stage Docker build and installs only production dependencies with npm ci --omit=dev.
+
+One layer-caching optimization is copying package.json and package-lock.json before copying the application source code. This allows Docker to reuse the dependency installation layer when application code changes but dependencies remain unchanged.
+
+The backend also runs as a non-root user (node), reducing the potential damage an attacker could cause if the application were compromised.
 ---
 
 # Task 2 — Create the Docker Compose Stack and Networks
@@ -159,7 +164,7 @@ backend
 database
 ```
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot9.png)
 
 ---
 
@@ -171,7 +176,7 @@ Add a screenshot showing:
 - `back-tier` network
 - `db_data` named volume
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot10.png)
 
 ---
 
@@ -179,7 +184,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing successful Docker Compose validation without exposing environment-variable values or secrets.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot11.png)
 
 ---
 
@@ -195,7 +200,7 @@ Configure health checks and ensure services start only after their dependencies 
 
 Add a screenshot showing the backend application configuration for the `/health` endpoint.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot12.png)
 
 ---
 
@@ -203,7 +208,7 @@ Add your screenshot here.
 
 Add a screenshot showing `docker-compose.yml` with health checks for MySQL and the backend.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot13.png)
 
 ---
 
@@ -215,7 +220,7 @@ Add a screenshot showing:
 - Reverse-proxy health check
 - `depends_on` conditions using `service_healthy`
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot14.png)
 
 ---
 
@@ -223,7 +228,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing Docker Compose service status. The database, backend, frontend, and reverse proxy must be running successfully.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot15.png)
 
 ---
 
@@ -231,7 +236,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing a successful response from the public application health endpoint through the reverse proxy.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot16.png)
 
 ---
 
@@ -245,7 +250,7 @@ docs/03-healthchecks-and-depends-on.md
 
 Explain the health-check method for each service and the startup dependency order.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot17.png)
 
 ---
 
@@ -268,7 +273,7 @@ It must show routes for:
 - API requests
 - Health endpoint
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot18.png)
 
 ---
 
@@ -276,7 +281,7 @@ Add your screenshot here.
 
 Add a screenshot of `docker-compose.yml` showing that only the `reverse-proxy` service publishes port 80.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot19.png)
 
 ---
 
@@ -289,7 +294,7 @@ Add a terminal screenshot showing successful requests through the selected rever
 - One static asset
 - Health endpoint
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot20.png)
 
 ---
 
@@ -299,7 +304,7 @@ Add a browser screenshot showing the EpicBook application loaded through the VM 
 
 Add your full name as a clear caption below the screenshot.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot21.png)
 
 ---
 
@@ -313,7 +318,7 @@ docs/04-proxy-routing-and-cors.md
 
 Explain the proxy routes and state whether CORS was required and why.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot22.png)
 
 ---
 
@@ -329,7 +334,7 @@ Verify MySQL persistence and perform a controlled backup and restore drill.
 
 Add a terminal screenshot showing the `db_data` named volume and its MySQL mount configuration.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot23.png)
 
 ---
 
@@ -337,7 +342,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing the selected test data before the backup and restore drill.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot24.png)
 
 ---
 
@@ -345,7 +350,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing successful backup creation and the backup file stored in the host backup directory.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot25.png)
 
 ---
 
@@ -353,7 +358,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing that the selected test record was removed during the controlled data-loss test.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot26.png)
 
 ---
 
@@ -361,7 +366,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing successful restore and verification that the deleted test record is available again.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot27.png)
 
 ---
 
@@ -371,7 +376,7 @@ Add a terminal screenshot showing that database data remains available after a n
 
 Do not use `docker compose down -v`.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot28.png)
 
 ---
 
@@ -385,7 +390,7 @@ docs/05-persistence-and-backup.md
 
 Include the backup plan and restore procedure.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot29.png)
 
 ---
 
@@ -405,7 +410,7 @@ Add a screenshot showing:
 - Proxy log format
 - Docker Compose host log-directory bind mount
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot30.png)
 
 ---
 
@@ -416,7 +421,7 @@ Add a terminal screenshot showing:
 - Selected reverse-proxy logs available from the host directory after a proxy restart
 - Backend logs displayed through Docker Compose
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot31.png)
 
 ---
 
@@ -430,7 +435,16 @@ Write a short note covering:
 - Whether JSON or standard text logs were used
 - Why passwords, tokens, headers, and database connection strings must not appear in logs
 
-Write your note here.
+  **Selected reverse proxy:** Nginx was selected as the reverse proxy for The EpicBook application.
+  **Host log directory:** Reverse-proxy logs are stored on the host machine in `logs/proxy/`. This directory is bind-mounted to `/var/log/nginx` inside the reverse-proxy container. The access and error logs are therefore available outside the container.
+  **Backend logs:** Backend application logs are written to the container's standard output and error streams. They can be viewed using:
+
+  ```bash
+  docker compose logs backend
+  ```
+
+  **Log format:** Standard timestamped text logs were used with a custom Nginx access-log format. The logs record request details such as the timestamp, request method, URI, HTTP status, response size and request duration.
+  **Protection of sensitive information:** Passwords, authentication tokens, authorization headers, session identifiers and database connection strings must not appear in logs. Logging this information could expose credentials, allow unauthorized access, compromise user accounts or reveal sensitive application and database details. Logs should contain only the information needed to monitor and troubleshoot the application.
 
 ---
 
@@ -450,7 +464,7 @@ Add a cloud-console screenshot showing:
 - SSH port 22 restricted to your IP address
 - HTTP port 80 allowed from Anywhere
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot32.png)
 
 ---
 
@@ -462,7 +476,7 @@ Add a VM terminal screenshot showing:
 - Successful public health or API response
 - No published database, frontend, or backend ports
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot33.png)
 
 ---
 
@@ -472,7 +486,7 @@ Add a browser screenshot showing the EpicBook application loaded through the VM 
 
 Add your full name as a clear caption below the screenshot.
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot34.png)
 
 ---
 
@@ -486,7 +500,11 @@ Write a short note covering:
 - Security rules configured
 - Confirmation that the application and backend API worked through the reverse proxy
 
-Write your note here.
+The EpicBook application was deployed on Amazon Web Services (AWS) using an Ubuntu 24.04 LTS EC2 virtual machine.
+
+The deployment exposes only port 80 (HTTP) publicly through an Nginx reverse proxy. The security rules were configured to allow SSH (port 22) only from my IP address and HTTP (port 80) from anywhere. The frontend, backend API, and MySQL database ports remain private and are not directly exposed to the internet.
+
+Deployment was successfully verified: the EpicBook application loaded in the browser, books were displayed, and the backend API responded successfully through the Nginx reverse proxy. This confirmed that the reverse proxy could route requests to the application services correctly.
 
 ---
 
@@ -537,7 +555,7 @@ Add a terminal screenshot showing:
 - Backend restart
 - Successful health-check recovery
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot35.png)
 
 ---
 
@@ -550,7 +568,7 @@ Add a terminal screenshot showing:
 - Database restart
 - Successful application recovery
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot36.png)
 
 ---
 
@@ -565,13 +583,126 @@ Write a short operations runbook covering:
 - What to check when the application returns an error
 - Results of backend and database reliability tests
 
-Write your note here.
+ EpicBook Operations Runbook
+
+  1. Starting and Stopping the Stack
+
+Start all services:
+
+```bash
+sudo docker compose up -d
+```
+
+Stop safely without deleting data:
+
+```bash
+sudo docker compose stop
+```
+
+Check service health:
+
+```bash
+sudo docker compose ps
+```
+
+ 2. Safe Service Restart
+
+Restart services individually when necessary:
+
+```bash
+sudo docker compose restart reverse-proxy
+sudo docker compose restart frontend
+sudo docker compose restart backend
+sudo docker compose restart database
+```
+
+Check health after restarting. Never use `docker compose down -v` during normal operations because it can delete database volumes.
+
+ 3. Backup and Restore
+
+**Backup:**
+
+```bash
+mkdir -p backups
+sudo docker compose exec -T database sh -c \
+'exec mysqldump -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' \
+> backups/epicbook-backup.sql
+```
+
+Store backups securely outside the EC2 instance.
+
+**Restore:** After verifying the backup and target database, restore with:
+
+```bash
+cat backups/epicbook-backup.sql | \
+sudo docker compose exec -T database sh -c \
+'exec mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"'
+```
+
+ 4. Secret Rotation
+
+Generate new database and application secrets, update the protected environment configuration, restart affected services, and verify functionality. Revoke old secrets after successful verification. Never commit secrets to GitHub.
+
+ 5. Database Recovery
+
+1. Check service status and database logs.
+2. Start MySQL:
+
+```bash
+sudo docker compose start database
+```
+
+3. Wait until MySQL becomes healthy.
+4. If the backend remains in a restart loop, restart it:
+
+```bash
+sudo docker compose restart backend
+```
+
+5. Verify all services and test the application. Never delete the database volume during recovery.
+
+    6. Application Error Troubleshooting
+
+Check service status and logs:
+
+```bash
+sudo docker compose ps
+sudo docker compose logs --tail=50
+```
+
+Common HTTP responses:
+
+- `404` — Route or resource not found.
+- `500` — Application error.
+- `502` — Reverse proxy cannot reach an upstream service.
+- `503` — Service temporarily unavailable.
+
+Check database connectivity, service health, and application logs before restarting services.
+
+   7. Reliability Test Results
+
+**Backend test:**
+
+- Stopped the backend container.
+- Reverse proxy returned HTTP 502.
+- Restarted the backend.
+- Backend became healthy and the homepage returned HTTP 200.
+- Result: Successful recovery.
+
+**Database test:**
+
+- `/api/cart` initially returned HTTP 200.
+- Stopped MySQL; the backend entered a restart loop due to database connection errors (`EAI_AGAIN`).
+- Restarted MySQL; backend and reverse proxy recovered.
+- Result: All four services returned to healthy status.
+
+No named volumes or persistent database data were deliberately deleted.
 
 ---
 
 # Final Public Application URL
 
-**EpicBook URL:** `http://<VM_PUBLIC_IP>`
+**EpicBook URL:** `http://3.234.140.184/`
 
 Replace the placeholder with your working public URL.
 
@@ -579,7 +710,7 @@ Replace the placeholder with your working public URL.
 
 # GitHub Repository URL
 
-**Your Fork or Repository URL:** `Add your GitHub repository URL here`
+**Your Fork or Repository URL:** `https://github.com/Weblife007`
 
 ---
 
@@ -598,11 +729,12 @@ Your post must include:
 
 ### Evidence
 
-**LinkedIn Post URL:** `Add your LinkedIn post URL here`
+**LinkedIn Post URL:** `https://lnkd.in/p/ejw_Acnd`
 
 #### LinkedIn Post Screenshot
 
-Add a screenshot of the published LinkedIn post showing the text body and deployment verification image.
+![output ](screenshots/A7LinkedPost.png)
+
 
 ---
 
