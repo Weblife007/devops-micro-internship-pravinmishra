@@ -33,7 +33,7 @@ docker-audit.sh
 SKILL.md
 ```
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot1.png)
 
 ---
 
@@ -49,7 +49,7 @@ Add the supplied `docker-audit` skill to Claude Code and confirm that it is avai
 
 Add a screenshot of Claude Code showing `docker-audit` in the available skill list.
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot2.png)
 
 ---
 
@@ -70,7 +70,7 @@ Add a terminal screenshot showing:
 - Your full name
 - The usage message displayed when the script runs without a container name
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot3.png)
 
 ---
 
@@ -90,7 +90,7 @@ Add a terminal screenshot showing:
 - `docker ps`
 - The audit command using the selected target container name
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot4.png)
 
 ---
 
@@ -98,7 +98,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing the initial Docker audit results.
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot5.png)
 
 ---
 
@@ -119,7 +119,7 @@ Add a Claude Code screenshot showing:
 - Recommended manual fix
 - Verification method
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot6.png)
 
 ---
 
@@ -135,7 +135,7 @@ Manually fix one WARN or FAIL finding from the initial audit.
 
 Add a screenshot of the updated Dockerfile or `docker-compose.yml` showing the selected hardening fix.
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot7.png)
 
 ---
 
@@ -143,7 +143,7 @@ Add your screenshot here.
 
 Add a terminal screenshot showing your full name and the rebuilt or recreated service/container running successfully.
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot8.png)
 
 ---
 
@@ -163,7 +163,7 @@ Add a terminal screenshot showing:
 - The updated running container
 - The final audit report
 
-Add your screenshot here.
+![output ](screenshots/A8Screenshot9.png)
 
 ---
 
@@ -176,7 +176,13 @@ Write a short comparison covering:
 - Final audit result
 - Security benefit of the improvement
 
-Write your comparison here.
+The initial audit of theepicbook-backend-1 reported 5 PASS, 1 WARN, 0 FAIL. The warning identified that the backend image had no explicit version tag and was therefore treated as latest.
+
+To resolve this, I updated the backend image in docker-compose.yml from epicbook-backend:local to epicbook-backend:1.0.0, then rebuilt and recreated only the backend service.
+
+The rebuilt container started successfully and passed its health check. I verified that it was using epicbook-backend:1.0.0.
+
+Security benefit: Explicit image versioning improves deployment consistency, traceability, and rollback capability by making it clear which application version is running.
 
 ---
 
@@ -188,13 +194,13 @@ Create a LinkedIn post about the container security checks you performed, one ha
 
 ### Evidence
 
-**LinkedIn Post URL:** `Add your LinkedIn post URL here`
+**LinkedIn Post URL:** `https://lnkd.in/p/eQnPAkdE`
 
 #### LinkedIn Post Screenshot
 
 Add a screenshot of the published LinkedIn post, including the final audit result.
 
-Add your screenshot here.
+![output ](screenshots/A8LinkedPost.png)
 
 ---
 
