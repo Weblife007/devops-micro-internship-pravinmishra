@@ -32,7 +32,7 @@ Create and enter a dedicated directory for the readiness-probe lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/health-probes-readiness`
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot1.png)
 
 ---
 
@@ -40,11 +40,11 @@ Add your screenshot here.
 
 **1. What is the purpose of a readiness probe?**
 
-Add your answer here.
+A readiness probe is a health check used by Kubernetes to determine whether a container is ready to accept application traffic. It helps ensure that traffic is only sent to Pods whose applications are functioning and ready to serve requests. If a readiness probe fails, Kubernetes marks the Pod as NotReady and stops sending traffic to it through Services until it passes the check again.
 
 **2. Why is a Pod being Running not always enough to confirm it can serve traffic?**
 
-Add your answer here.
+A Pod being Running only means its containers have started successfully. It does not necessarily mean the application inside is fully initialized or ready to handle requests. For example, an application may still be loading configuration, connecting to a database, or performing startup operations. A readiness probe helps Kubernetes distinguish between a running container and an application that is actually ready to serve traffic.
 
 ---
 
@@ -58,19 +58,19 @@ Create a baseline NGINX Deployment with two replicas and no readiness probe.
 
 #### Screenshot 2 — Completed `00-nginx-deploy-baseline.yaml` manifest
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot2.png)
 
 ---
 
 #### Screenshot 3 — Output showing a successful rollout and two running NGINX Pods
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot3.png)
 
 ---
 
 #### Screenshot 4 — Relevant output from `kubectl describe deployment nginx-deployment`
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot4.png)
 
 ---
 
@@ -78,15 +78,15 @@ Add your screenshot here.
 
 **1. How many replicas does this Deployment maintain?**
 
-Add your answer here.
+The Deployment maintains two replicas (Pods) as specified by replicas: 2 in the Deployment manifest. Kubernetes continuously works to ensure that two NGINX Pods are running.
 
 **2. What does `maxUnavailable: 0` mean during a rolling update?**
 
-Add your answer here.
+maxUnavailable: 0 means Kubernetes must not allow any of the desired replicas to become unavailable during a rolling update. It ensures that the existing Pods remain available while new Pods are created and become ready before old Pods are removed.
 
 **3. Is a readiness probe configured in this baseline Deployment?**
 
-Add your answer here.
+No. A readiness probe is not explicitly configured in the baseline Deployment. Kubernetes uses its default readiness behavior, which generally considers a container ready when it is running. We will introduce an HTTP readiness probe in the next task to give Kubernetes a specific health check.
 
 ---
 
@@ -100,19 +100,19 @@ Add an HTTP readiness probe so Kubernetes checks whether each NGINX container is
 
 #### Screenshot 5 — Completed `01-nginx-deploy-readiness.yaml` manifest showing the readiness probe
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot5.png)
 
 ---
 
 #### Screenshot 6 — Output of the successful rollout and ready Pods
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot6.png)
 
 ---
 
 #### Screenshot 7 — Pod description showing readiness conditions and readiness probe details
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot7.png)
 
 ---
 
@@ -120,19 +120,19 @@ Add your screenshot here.
 
 **1. What path and port does the readiness probe check?**
 
-Add your answer here.
+The readiness probe sends an HTTP GET request to the root path / on port 80 of the NGINX container. It checks whether the NGINX web server can successfully respond to HTTP requests.
 
 **2. What does `initialDelaySeconds: 2` do?**
 
-Add your answer here.
+It tells Kubernetes to wait for 2 seconds after the container starts before performing the first readiness probe. This gives the application a little time to initialize.
 
 **3. What does `periodSeconds: 5` do?**
 
-Add your answer here.
+It tells Kubernetes to perform the readiness check every 5 seconds. This allows Kubernetes to regularly monitor whether the application is ready to receive traffic.
 
 **4. What must happen before Kubernetes considers this Pod ready?**
 
-Add your answer here.
+The application must successfully respond to the HTTP GET request at / on port 80. The probe must receive a successful HTTP status code (200–399). Kubernetes then marks the Pod as Ready, allowing it to receive traffic through matching Services.
 
 ---
 
@@ -146,25 +146,25 @@ Intentionally fail the readiness probe, observe the NotReady behavior, and then 
 
 #### Screenshot 8 — `02-nginx-readiness-broken.yaml` showing `/does-not-exist`
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot8.png)
 
 ---
 
 #### Screenshot 9 — Output showing the rollout timeout or incomplete rollout
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot9.png)
 
 ---
 
 #### Screenshot 10 — Pod details showing `Ready: False` or readiness-probe failure events
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot10.png)
 
 ---
 
 #### Screenshot 11 — Output showing successful rollout and ready Pods after the fix
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot11.png)
 
 ---
 
@@ -172,19 +172,19 @@ Add your screenshot here.
 
 **1. Why did the readiness probe fail?**
 
-Add your answer here.
+The readiness probe failed because I intentionally changed the HTTP check path from / to /does-not-exist. Since NGINX did not have that resource, it returned an HTTP 404 (Not Found) response. Kubernetes interpreted this as a failed readiness check.
 
 **2. What happened to the Pod readiness status?**
 
-Add your answer here.
+The affected Pod's readiness status changed to 0/1, meaning its container was running but it was not ready to receive traffic. The Pod remained in the Running state, but Kubernetes did not consider it Ready.
 
 **3. Why did the rollout fail to complete?**
 
-Add your answer here.
+The rollout failed to complete because the new Pods could not pass their readiness probes. With maxUnavailable: 0, Kubernetes kept the existing healthy Pods available while waiting for the replacement Pods to become Ready. Since the new Pods remained NotReady, the Deployment could not complete the rolling update.
 
 **4. How did you restore the Deployment successfully?**
 
-Add your answer here.
+I restored the Deployment by changing the readiness probe path from /does-not-exist back to / in the fixed YAML manifest. I applied the updated configuration using kubectl apply -f 03-nginx-readiness-fixed.yaml, then verified the rollout using kubectl rollout status deployment/nginx-deployment. Finally, I used kubectl get pods -l app=nginx to confirm that both Pods were 1/1 Ready and Running.
 
 ---
 
@@ -198,37 +198,37 @@ Observe how readiness prevents a bad new Pod from replacing healthy Pods during 
 
 #### Screenshot 12 — Successful update command and rollout status
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot12.png)
 
 ---
 
 #### Screenshot 13 — ReplicaSets and Pods after the successful rolling update
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot13.png)
 
 ---
 
 #### Screenshot 14 — Completed `04-readiness-broken-patch.yaml`
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot14.png)
 
 ---
 
 #### Screenshot 15 — Output showing the expected stalled rollout or timeout
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot15.png)
 
 ---
 
 #### Screenshot 16 — Deployment or Pod output showing the effect of the broken readiness probe
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot16.png)
 
 ---
 
 #### Screenshot 17 — Successful rollout status after restoring the fixed configuration
 
-Add your screenshot here.
+![output ](screenshots/A5Screenshot17.png)
 
 ---
 
@@ -236,19 +236,19 @@ Add your screenshot here.
 
 **1. What happened during the successful rolling update?**
 
-Add your answer here.
+During the successful rolling update, I changed the NGINX image from nginx:latest to nginx:1.27-alpine. Kubernetes created a new ReplicaSet and gradually started new Pods using the updated image. It waited for the new Pods to pass their readiness checks before scaling down the old ReplicaSet. The update completed successfully with two healthy Pods running.
 
 **2. Why did Kubernetes create a new ReplicaSet?**
 
-Add your answer here.
+Kubernetes created a new ReplicaSet because changing the container image modified the Deployment's Pod template. A Deployment uses ReplicaSets to manage different versions of its Pods. The new ReplicaSet was responsible for creating and maintaining Pods with the updated configuration.
 
 **3. Why were the new Pods unable to replace the existing healthy Pods after readiness was broken?**
 
-Add your answer here.
+The new Pods could not replace the existing healthy Pods because I changed the readiness probe path to /does-not-exist, which caused NGINX to return HTTP 404. Kubernetes marked the new Pod as NotReady and did not consider it available. Therefore, the rolling update could not proceed normally, and the existing healthy Pods remained running.
 
 **4. How does `maxUnavailable: 0` protect availability during this rollout?**
 
-Add your answer here.
+maxUnavailable: 0 ensures that Kubernetes does not intentionally reduce the number of available Pods below the desired replica count during a rolling update. Since the Deployment requires two replicas, Kubernetes keeps the existing two healthy Pods available while waiting for the new Pod to pass its readiness check. This helps prevent application downtime when a new version is unhealthy.
 
 ---
 
@@ -262,11 +262,10 @@ Share what you learned about Kubernetes readiness probes and how they protect ro
 
 #### Screenshot 18 — Published LinkedIn post
 
-Add your screenshot here.
+![output ](screenshots/A5LinkedInPost.png)
 
 #### Linkedin post link
-
-Add your post link here
+https://lnkd.in/p/exbweNEC
 
 ---
 

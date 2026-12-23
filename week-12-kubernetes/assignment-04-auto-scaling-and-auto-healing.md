@@ -34,7 +34,7 @@ Create and enter a dedicated directory for the auto-scaling lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/autoscaling`
 
-Add your screenshot here.
+![output ](screenshots/A4Screenshot1.png)
 
 ---
 
@@ -42,13 +42,19 @@ Add your screenshot here.
 
 **1. What is the difference between auto-healing and auto-scaling?**
 
-Add your answer here.
+Auto-healing is the ability of Kubernetes to automatically replace failed or deleted Pods to maintain the desired replica count.
+
+Auto-scaling is the ability of Kubernetes to automatically increase or decrease the number of Pods based on workload demand and resource utilization.
+
+Auto-healing focuses on application reliability, while auto-scaling focuses on application capacity and performance.
 
 ---
 
 **2. Which Kubernetes feature will you use for CPU-based auto-scaling?**
 
-Add your answer here.
+I will use the Horizontal Pod Autoscaler (HPA) for CPU-based auto-scaling.
+
+HPA uses CPU utilization metrics provided by Metrics Server to automatically increase or decrease the number of Pod replicas based on the configured CPU utilization target.
 
 ---
 
@@ -61,26 +67,22 @@ Create a Deployment with two replicas, delete one Pod, and observe Kubernetes cr
 ### Evidence
 
 #### Screenshot 2 — Completed `autohealing-deployment.yaml` manifest
-
-Add your screenshot here.
+![output ](screenshots/A4Screenshot2.png)
 
 ---
 
 #### Screenshot 3 — Output of `kubectl get pods` showing two running Pods before deletion
-
-Add your screenshot here.
+![output ](screenshots/A4Screenshot3.png)
 
 ---
 
 #### Screenshot 4 — Output of the `kubectl delete pod` command
-
-Add your screenshot here.
+![output ](screenshots/A4Screenshot4.png)
 
 ---
 
 #### Screenshot 5 — Output of `kubectl get pods` showing the replacement Pod and two running Pods
-
-Add your screenshot here.
+![output ](screenshots/A4Screenshot5.png)
 
 ---
 
@@ -88,19 +90,19 @@ Add your screenshot here.
 
 **1. What happened after you deleted one Pod?**
 
-Add your answer here.
+Kubernetes automatically created a replacement Pod with a new name to restore the desired replica count of two.
 
 ---
 
 **2. What Kubernetes resource maintains the desired replica count for this Deployment?**
 
-Add your answer here.
+The ReplicaSet maintains the desired replica count on behalf of the Deployment.
 
 ---
 
 **3. What proves that auto-healing worked?**
 
-Add your answer here.
+The replacement Pod appeared with a new name and a shorter age. Both Pods eventually showed 1/1 under READY and Running under STATUS.
 
 ---
 
@@ -114,13 +116,13 @@ Create a Deployment with CPU resource requests and limits so that HPA can calcul
 
 #### Screenshot 6 — Completed `hpa-deployment.yaml` manifest showing CPU requests and limits
 
-Add your screenshot here.
+![output ](screenshots/A4Screenshot6.png)
 
 ---
 
 #### Screenshot 7 — Output showing `nginx-deployment` and its running Pods
 
-Add your screenshot here.
+![output ](screenshots/A4Screenshot7.png)
 
 ---
 
@@ -128,19 +130,25 @@ Add your screenshot here.
 
 **1. What does `cpu: "100m"` mean?**
 
-Add your answer here.
+It means 100 millicores, which is equivalent to 0.1 CPU core or 10% of one CPU core.
 
 ---
 
 **2. What is the difference between a CPU request and a CPU limit?**
 
-Add your answer here.
+- CPU request: The amount of CPU resources Kubernetes uses when scheduling a container.
+- CPU limit: The maximum amount of CPU resources a container is allowed to use.
+In our Deployment, the CPU request is 100m and the CPU limit is 200m.
 
 ---
 
 **3. Why does CPU-based HPA require CPU requests?**
 
-Add your answer here.
+CPU-based HPA uses CPU requests as a baseline to calculate CPU utilization.
+
+For example, if a container requests 100m and uses 80m, its CPU utilization is 80%.
+
+HPA uses this percentage to determine whether to increase or decrease the number of Pod replicas.
 
 ---
 
@@ -154,7 +162,7 @@ Ensure the cluster can collect resource metrics for the HPA.
 
 #### Screenshot 8 — Output showing Metrics Server running, or `kubectl top pods` displaying Pod metrics
 
-Add your screenshot here.
+![output ](screenshots/A4Screenshot8.png)
 
 ---
 
@@ -162,19 +170,19 @@ Add your screenshot here.
 
 **1. Why does HPA need Metrics Server?**
 
-Add your answer here.
+HPA needs Metrics Server to collect CPU and memory usage from Pods and provide the resource metrics it uses to decide when to scale applications up or down.
 
 ---
 
 **2. What issue can occur if Metrics Server is not working?**
 
-Add your answer here.
+HPA may not receive the required resource metrics, making it unable to scale applications based on CPU or memory usage. It may show errors such as FailedGetResourceMetric.
 
 ---
 
 **3. What does `kubectl top pods` help you check?**
 
-Add your answer here.
+It displays the current CPU and memory usage of running Pods, helping us monitor resource consumption and understand how much resources our applications are using.
 
 ---
 
@@ -188,13 +196,12 @@ Create an HPA that keeps at least two Pods running and can scale up to five Pods
 
 #### Screenshot 9 — The imperative command output OR completed `hpa-nginx.yaml` manifest
 
-Add your screenshot here.
+![output ](screenshots/A4Screenshot9.png)
 
 ---
 
 #### Screenshot 10 — Output of `kubectl get hpa` and the relevant `kubectl describe hpa` command
-
-Add your screenshot here.
+![output ](screenshots/A4Screenshot10.png)
 
 ---
 
@@ -202,25 +209,25 @@ Add your screenshot here.
 
 **1. What does `minReplicas: 2` mean?**
 
-Add your answer here.
+It means the HPA must maintain at least two Pods for the Deployment, even when CPU usage is low.
 
 ---
 
 **2. What does `maxReplicas: 5` mean?**
 
-Add your answer here.
+It means the HPA can scale the Deployment up to a maximum of five Pods when CPU usage increases. It cannot create more than five replicas.
 
 ---
 
 **3. What does `averageUtilization: 50` mean?**
 
-Add your answer here.
+It sets the target average CPU utilization to 50% of the CPU requests configured for the Pods. When utilization rises above this target, HPA can increase the number of replicas.
 
 ---
 
 **4. Why should only one HPA manage a Deployment at a time?**
 
-Add your answer here.
+Multiple HPAs managing the same Deployment can conflict by trying to control its replica count independently, causing unpredictable scaling behaviour. One HPA should manage each Deployment to ensure consistent scaling.
 
 ---
 
@@ -238,13 +245,13 @@ Task status: Add your status here.
 
 #### Screenshot 11 — Terminal showing the CPU-load command running inside the selected Pod
 
-Add your screenshot here if completed.
+![output ](screenshots/A4Screenshot11.png)
 
 ---
 
 #### Screenshot 12 — Output of `kubectl get hpa` and `kubectl get pods` while HPA evaluates or changes the replica count
 
-Add your screenshot here if completed.
+![output ](screenshots/A4Screenshot11.png)
 
 ---
 
@@ -254,19 +261,19 @@ Complete these answers only if you perform the optional test.
 
 **1. Did the HPA change the number of Pods? Explain what you observed.**
 
-Add your answer here.
+Yes. The HPA scaled the nginx-deployment from 2 Pods to 4 Pods while maintaining the configured CPU target of 50%. This demonstrated how Kubernetes automatically adjusts the number of replicas based on CPU utilization.
 
 ---
 
 **2. If scaling did not happen, what are two possible reasons?**
 
-Add your answer here, or write “Not applicable — scaling occurred.”
+Not applicable — scaling occurred.
 
 ---
 
 **3. Why is automatic scale-down useful after traffic decreases?**
 
-Add your answer here.
+Automatic scale-down reduces the number of unnecessary Pods when traffic or CPU usage decreases. This helps conserve computing resources, reduce infrastructure costs and maintain efficient application performance.
 
 ---
 
@@ -276,11 +283,11 @@ Add your answer here.
 
 #### Screenshot 13 — Published LinkedIn post showing your name, the required explanation, and the attached Kubernetes screenshot
 
-Add your screenshot here.
+![output ](screenshots/A4LinkedInPost.png)
 
 #### Linkedin Post Link
 
-Add your link here
+https://lnkd.in/p/eBk3-BwB
 
 ---
 
