@@ -520,7 +520,7 @@ Optionally automate image build, image push, and deployment through GitHub Actio
 
 Add a screenshot showing a successful pipeline run with build, image push, deployment, and verification stages.
 
-Add your screenshot here.
+![output ](screenshots/A7ScreenshotOPT.png)
 
 ---
 
@@ -534,7 +534,7 @@ Write a short note covering:
 - Deployment trigger
 - Manual approval or secret-handling approach
 
-Write your note here.
+ CI/CD Platform: GitHub Actions was used to automate the building, publishing and deployment of EpicBook Docker images.Image-Tagging Method: Docker images were tagged using the Git commit SHA (${{ github.sha }}), allowing each image to be traced to a specific code revision.Container Registry: GitHub Container Registry (GHCR) was used to store the backend and frontend Docker images.Deployment Trigger: The pipeline automatically runs whenever new changes are pushed to the main branch. AWS Systems Manager (SSM) executes the deployment commands on the EC2 instance. Manual Approval and Secret Handling: Deployment is fully automated without manual approval. GitHub OIDC was used to authenticate with AWS and obtain temporary credentials through an IAM role, eliminating the need to store long-lived AWS access keys in GitHub. GitHub Actions also uses its built-in GITHUB_TOKEN to authenticate with GHCR.
 
 ---
 
