@@ -28,9 +28,7 @@ Create and enter a dedicated directory for the liveness-probe lab.
 
 ### Evidence
 
-#### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/health-probes-liveness`
-
-Add your screenshot here.
+#### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/h![output ](screenshots/A6Screenshot1.png)
 
 ---
 
@@ -38,11 +36,12 @@ Add your screenshot here.
 
 **1. What problem does a liveness probe solve?**
 
-Add your answer here.
+A liveness probe detects when a container is running but its application has become unhealthy, frozen, or unresponsive. Kubernetes automatically restarts the container when the probe repeatedly fails, improving application reliability and self-healing.
 
 **2. What is the key difference between a readiness probe and a liveness probe?**
 
-Add your answer here.
+- Readiness probe: Determines whether a container is ready to receive traffic. If it fails, Kubernetes stops routing traffic to the Pod without restarting the container.
+- Liveness probe: Determines whether a container is still functioning properly. If it repeatedly fails, Kubernetes restarts the container.
 
 ---
 
@@ -56,19 +55,19 @@ Create a baseline NGINX Deployment with two replicas and no health probes.
 
 #### Screenshot 2 — Completed `00-nginx-deploy-baseline.yaml` manifest
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot2.png)
 
 ---
 
 #### Screenshot 3 — Output showing a successful rollout and two running NGINX Pods
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot3.png)
 
 ---
 
 #### Screenshot 4 — Relevant output from `kubectl describe deployment nginx-deployment`
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot4.png)
 
 ---
 
@@ -76,15 +75,15 @@ Add your screenshot here.
 
 **1. How many replicas does this Deployment maintain?**
 
-Add your answer here.
+The Deployment maintains two replicas (two NGINX Pods), as specified by replicas: 2 in the YAML manifest.
 
 **2. Are any health probes configured in the baseline Deployment?**
 
-Add your answer here.
+No. Neither a readiness probe nor a liveness probe is configured in the baseline Deployment.
 
 **3. Why is a baseline useful before adding a liveness probe?**
 
-Add your answer here.
+A baseline provides a reference point for comparing the behavior of containers before and after adding a liveness probe. It helps us observe changes in container health, restart counts, and Kubernetes self-healing behavior.
 
 ---
 
@@ -98,19 +97,19 @@ Add an HTTP liveness probe so Kubernetes can periodically check whether the NGIN
 
 #### Screenshot 5 — Completed `01-nginx-deploy-liveness.yaml` manifest showing the liveness probe
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot5.png)
 
 ---
 
 #### Screenshot 6 — Output showing successful rollout and running Pods
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot6.png)
 
 ---
 
 #### Screenshot 7 — Pod description showing liveness-probe details
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot7.png)
 
 ---
 
@@ -118,19 +117,19 @@ Add your screenshot here.
 
 **1. What path and port does the liveness probe check?**
 
-Add your answer here.
+The liveness probe checks the root path (/) on port 80 using an HTTP GET request.
 
 **2. What does `initialDelaySeconds: 10` do?**
 
-Add your answer here.
+It tells Kubernetes to wait 10 seconds after the container starts before performing the first liveness check.
 
 **3. What does `failureThreshold: 3` mean?**
 
-Add your answer here.
+It means Kubernetes must detect three consecutive probe failures before restarting the container.
 
 **4. Does a successful liveness probe control whether a Pod receives traffic? Explain briefly.**
 
-Add your answer here.
+No. A liveness probe determines whether a container is functioning properly and needs restarting. A readiness probe controls whether a Pod is eligible to receive traffic through a Kubernetes Service.
 
 ---
 
@@ -144,25 +143,25 @@ Intentionally make the liveness probe fail and observe Kubernetes restart the un
 
 #### Screenshot 8 — `02-nginx-liveness-broken.yaml` showing `/does-not-exist`
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot8.png)
 
 ---
 
 #### Screenshot 9 — Pod output showing an increased RESTARTS count
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot9.png)
 
 ---
 
 #### Screenshot 10 — Pod description showing liveness-probe failure events or restart details
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot10.png)
 
 ---
 
 #### Screenshot 11 — Output showing stable running Pods after applying the fixed configuration
 
-Add your screenshot here.
+![output ](screenshots/A6Screenshot11.png)
 
 ---
 
@@ -170,19 +169,19 @@ Add your screenshot here.
 
 **1. Why did the liveness probe fail?**
 
-Add your answer here.
+The liveness probe failed because we intentionally configured an invalid HTTP path that NGINX could not serve, causing the probe to receive an unsuccessful HTTP response.
 
 **2. What happened after Kubernetes detected repeated liveness-probe failures?**
 
-Add your answer here.
+After three consecutive failures, Kubernetes automatically restarted the unhealthy container. This demonstrated Kubernetes' self-healing capability.
 
 **3. What does the RESTARTS column prove?**
 
-Add your answer here.
+The RESTARTS column shows how many times the container has restarted. An increasing restart count, together with the Unhealthy and Killing events, confirms that Kubernetes restarted the container because of repeated liveness-probe failures.
 
 **4. How did you restore the Deployment to a stable state?**
 
-Add your answer here.
+I restored the correct HTTP probe path (/) on port 80 and reapplied the working Deployment manifest. Kubernetes then successfully performed the rollout, and the new Pods remained healthy and running.
 
 ---
 
@@ -200,7 +199,7 @@ Complete this section only if you attempt Task 5. Otherwise, mark it as “Not a
 
 #### Optional Screenshot — Pod output showing the RESTARTS count increasing during the restart-loop observation
 
-Add your screenshot here if attempted.
+![output ](screenshots/A6ScreenshotOPT.png)
 
 No specific restart count or CrashLoopBackOff status is required.
 
@@ -210,15 +209,15 @@ No specific restart count or CrashLoopBackOff status is required.
 
 **1. What is a restart loop?**
 
-Add your answer here.
+A restart loop occurs when Kubernetes repeatedly restarts a container because it keeps failing its liveness checks. The container starts, fails the probe, gets restarted, and repeats the cycle.
 
 **2. Why can an aggressive liveness probe be harmful?**
 
-Add your answer here.
+An aggressive liveness probe can restart a healthy container unnecessarily if the application takes longer than expected to respond. This can cause service interruptions, increased resource usage, and repeated restart loops.
 
 **3. Why should liveness checks be lightweight and carefully tuned?**
 
-Add your answer here.
+Liveness checks should be lightweight to avoid consuming unnecessary CPU and memory. Carefully tuning the probe intervals, timeouts, and failure thresholds helps Kubernetes detect genuine application failures without restarting healthy containers unnecessarily.
 
 ---
 
@@ -232,11 +231,11 @@ Share what you learned about Kubernetes liveness probes, container restarts, and
 
 #### Screenshot 12 — Published LinkedIn post
 
-Add your screenshot here.
+![output ](screenshots/A6LinkedInPost.png)
 
 #### Linkedin post URL
 
-Add URl here
+https://lnkd.in/p/eFRYVPgt
 
 ---
 

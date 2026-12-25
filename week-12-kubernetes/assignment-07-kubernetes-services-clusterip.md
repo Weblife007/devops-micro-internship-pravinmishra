@@ -30,7 +30,7 @@ Create and enter a dedicated directory for the ClusterIP Service lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/services/clusterip`
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot1.png)
 
 ---
 
@@ -38,11 +38,11 @@ Add your screenshot here.
 
 **1. Why is it not reliable to communicate with an application using a Pod IP address?**
 
-Add your answer here.
+Pod IP addresses are temporary and can change when Pods are deleted, replaced, or rescheduled. Applications relying on individual Pod IP addresses may lose connectivity when these changes occur.
 
 **2. What Kubernetes resource provides a stable internal address for a group of Pods?**
 
-Add your answer here.
+A Kubernetes Service of type ClusterIP provides a stable internal IP address and DNS name for a group of Pods. It uses label selectors to identify matching Pods and routes traffic to their ready endpoints.
 
 ---
 
@@ -56,13 +56,13 @@ Create an NGINX Deployment with labels, readiness probes, and liveness probes th
 
 #### Screenshot 2 — Completed `00-nginx-deploy.yaml` manifest
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot2.png)
 
 ---
 
 #### Screenshot 3 — Output showing successful rollout and two ready NGINX Pods
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot3.png)
 
 ---
 
@@ -70,15 +70,15 @@ Add your screenshot here.
 
 **1. Which label will the Service use to find these Pods?**
 
-Add your answer here.
+The Service will use the label app: nginx to identify and select the NGINX Pods.
 
 **2. Why is readiness important before connecting Pods to a Service?**
 
-Add your answer here.
+Readiness ensures that the Service only routes traffic to Pods that are healthy and ready to handle requests. This prevents users from receiving errors from unready Pods.
 
 **3. What port does the NGINX container listen on?**
 
-Add your answer here.
+The NGINX container listens on port 80 (HTTP).
 
 ---
 
@@ -92,13 +92,13 @@ Create a stable internal Service that routes traffic to the NGINX Pods.
 
 #### Screenshot 4 — Completed `01-nginx-svc-clusterip.yaml` manifest
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot4.png)
 
 ---
 
 #### Screenshot 5 — Output showing the ClusterIP Service, endpoints, or EndpointSlices
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot5.png)
 
 ---
 
@@ -106,19 +106,28 @@ Add your screenshot here.
 
 **1. What is the purpose of a ClusterIP Service?**
 
-Add your answer here.
+A ClusterIP Service provides a stable internal IP address and DNS name that allow applications within the Kubernetes cluster to communicate with a group of Pods. It routes traffic to the ready backend Pods without requiring clients to know their individual IP addresses.
 
 **2. What is the difference between `port` and `targetPort`?**
 
-Add your answer here.
+- port is the port on which the Kubernetes Service accepts traffic.
+- targetPort is the port on the backend Pod to which the Service forwards traffic.
 
 **3. Why must the Service selector match the Pod labels?**
 
-Add your answer here.
+The Service selector must match the Pod labels so that Kubernetes can identify which Pods belong to the Service and route traffic to them.
+
+In our configuration, the Service selector app: nginx matches the labels assigned to our NGINX Pods.
 
 **4. What information do EndpointSlices contain?**
 
-Add your answer here.
+EndpointSlices contain information about the backend endpoints associated with a Service, including:
+- Pod IP addresses.
+- Backend port numbers.
+- Network protocol (e.g., TCP).
+- Readiness conditions (ready: true).
+- References to the associated Pods.
+This information helps Kubernetes route traffic to the appropriate ready Pods.
 
 ---
 
@@ -132,19 +141,19 @@ Create a client Pod and access the NGINX Service using DNS and its ClusterIP.
 
 #### Screenshot 6 — Output showing the `tester` Pod running
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot6.png)
 
 ---
 
 #### Screenshot 7 — Successful Service request using DNS name and ClusterIP
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot7.png)
 
 ---
 
 #### Screenshot 8 — Successful DNS lookup for the Service
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot8.png)
 
 ---
 
@@ -152,15 +161,19 @@ Add your screenshot here.
 
 **1. Why should an application use `nginx-svc` instead of a Pod IP address?**
 
-Add your answer here.
+An application should use nginx-svc because a Kubernetes Service provides a stable DNS name and internal IP address. Pod IP addresses can change when Pods are recreated or replaced. Using the Service name allows applications to communicate reliably without needing to track individual Pod IP addresses.
 
 **2. What does the DNS name `nginx-svc.default.svc.cluster.local` represent?**
 
-Add your answer here.
+It is the fully qualified DNS name of the Kubernetes Service. Its components mean:
+- nginx-svc — Service name.
+- default — Namespace where the Service exists.
+- svc — Indicates that it is a Kubernetes Service.
+- cluster.local — Kubernetes cluster DNS domain.
 
 **3. Why can the client access the Service even if the backend Pod IPs change?**
 
-Add your answer here.
+The client can still access the Service because the Service has a stable ClusterIP and DNS name. Kubernetes automatically updates the Service's EndpointSlices when backend Pods are created, deleted, or replaced. The Service then routes traffic to the available ready Pods without requiring the client to know their individual IP addresses.
 
 ---
 
@@ -174,25 +187,25 @@ Break the Service selector, observe that usable endpoints disappear, and then re
 
 #### Screenshot 9 — `02-nginx-svc-selector-broken.yaml` showing the incorrect selector
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot9.png)
 
 ---
 
 #### Screenshot 10 — Empty endpoints or EndpointSlice output after applying the broken selector
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot10.png)
 
 ---
 
 #### Screenshot 11 — Failed request output from the `tester` Pod
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot11.png)
 
 ---
 
 #### Screenshot 12 — Restored endpoints and successful Service request
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot12.png)
 
 ---
 
@@ -200,15 +213,15 @@ Add your screenshot here.
 
 **1. Why did the Service endpoints become empty?**
 
-Add your answer here.
+The Service endpoints became empty because I changed the Service selector from app: nginx to app: does-not-match. This selector did not match the labels on the NGINX Pods, so Kubernetes could not identify any backend Pods for the Service.
 
 **2. What caused the request from the client Pod to fail?**
 
-Add your answer here.
+The request from the client Pod failed because the Service had no matching backend endpoints to forward traffic to. Although the Service still had its ClusterIP and DNS name, there were no available NGINX Pods receiving traffic.
 
 **3. How did you restore connectivity to the NGINX Pods?**
 
-Add your answer here.
+I restored connectivity by applying the original Service manifest (01-nginx-svc-clusterip.yaml), which changed the selector back to app: nginx. Kubernetes then identified the matching NGINX Pods, recreated the ready endpoints, and restored successful communication through the Service.
 
 ---
 
@@ -222,31 +235,31 @@ Observe how a new Pod that fails readiness is excluded from ready Service backen
 
 #### Screenshot 13 — Output showing the Deployment scaled to one ready Pod
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot13.png)
 
 ---
 
 #### Screenshot 14 — Completed `03-readiness-broken.yaml` patch file
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot14.png)
 
 ---
 
 #### Screenshot 15 — Output showing the expected incomplete rollout or NotReady Pod
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot15.png)
 
 ---
 
 #### Screenshot 16 — EndpointSlice output showing the healthy Pod with `ready: true` and the new NotReady Pod with `ready: false`
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot16.png)
 
 ---
 
 #### Screenshot 17 — Service EndpointSlice output showing ready backends after restoring the Deployment
 
-Add your screenshot here.
+![output ](screenshots/A7Screenshot17.png)
 
 ---
 
@@ -254,15 +267,15 @@ Add your screenshot here.
 
 **1. Why was the new NotReady Pod excluded from ready Service backends?**
 
-Add your answer here.
+The new Pod was excluded because its readiness probe was configured to check the invalid path /does-not-exist. NGINX returned an unsuccessful HTTP response, causing the readiness probe to fail. Kubernetes therefore marked the Pod as NotReady and excluded it from ready Service backends.
 
 **2. What is the relationship between readiness probes and Service routing?**
 
-Add your answer here.
+Readiness probes determine whether a Pod is ready to receive application traffic. Kubernetes uses the readiness status when managing Service endpoints through EndpointSlices. Pods that are NotReady are excluded from normal Service traffic, while ready Pods remain available to receive requests.
 
 **3. Why does this behavior protect users from unhealthy application instances?**
 
-Add your answer here.
+This behavior prevents users' requests from being sent to application instances that are not ready to handle them. Kubernetes directs traffic to healthy, ready Pods instead, helping maintain application availability, reliability, and a better user experience during failures or updates.
 
 ---
 
@@ -276,11 +289,11 @@ Share what you learned about ClusterIP Services, Kubernetes DNS, selectors, and 
 
 #### Screenshot 18 — Published LinkedIn post
 
-Add your screenshot here.
+![output ](screenshots/A7LinkedInPost.png)
 
 #### Linkedin post link
 
-Paste your link here
+https://lnkd.in/p/eSKJggHC
 
 ---
 
